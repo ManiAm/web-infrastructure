@@ -31,7 +31,7 @@ For more details and hands-on examples, see the [Web Services](https://github.co
 
 A web application serves **users** (through a visual interface), while a web service serves **other applications** (through a programmatic API).
 
-<img src="../pics/web-usage.png" alt="Web applications vs web services" width="550">
+<img src="../pics/web-usage.png" alt="Web applications vs web services" width="600">
 
 | Feature | Web Application | Web Service |
 |---|---|---|
