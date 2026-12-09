@@ -86,15 +86,21 @@ A guide to web server architecture — how servers, gateway interfaces, reverse 
 |----|-------|-------------|
 | 27 | [Nginx Proxy Manager](docs/27_nginx_proxy_manager.md) | Web-based GUI for managing Nginx reverse proxy, SSL, and access control |
 
+### Content Delivery
+
+| # | Topic | Description |
+|----|-------|-------------|
+| 28 | [Content Delivery Networks (CDNs)](docs/28_cdn.md) | How CDNs distribute content globally — edge servers, PoPs, routing, caching, and edge compute |
+
 ## What Runs on Top
 
 | # | Topic | Description |
 |----|-------|-------------|
-| 28 | [Web Applications vs Web Services](docs/28_web_apps_vs_services.md) | The two categories of software built on web infrastructure — user-facing apps and programmatic APIs |
-| 29 | [Web Frameworks](docs/29_web_frameworks.md) | Frameworks by language, built-in development servers, and production deployment |
+| 29 | [Web Applications vs Web Services](docs/29_web_apps_vs_services.md) | The two categories of software built on web infrastructure — user-facing apps and programmatic APIs |
+| 30 | [Web Frameworks](docs/30_web_frameworks.md) | Frameworks by language, development and production servers, and deployment architectures |
 
 ## Performance
 
 | # | Topic | Description |
 |----|-------|-------------|
-| 30 | [Web Server Performance](docs/30_web_server_performance.md) | Hardware resources, server configurations, and static vs dynamic content impact |
+| 31 | [Web Server Performance](docs/31_web_server_performance.md) | Performance metrics, hardware resources, server configuration, workload characteristics, and backend dependencies |

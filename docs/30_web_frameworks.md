@@ -1,6 +1,6 @@
 # Web Frameworks
 
-The [previous section](28_web_apps_vs_services.md) distinguished web applications from web services. Both are typically built using **web frameworks** — software frameworks that provide reusable components, abstractions, and conventions for building web applications and web services. They handle common web development tasks so developers can focus on application-specific logic.
+The [previous section](29_web_apps_vs_services.md) distinguished web applications from web services. Both are typically built using **web frameworks** — software frameworks that provide reusable components, abstractions, and conventions for building web applications and web services. They handle common web development tasks so developers can focus on application-specific logic.
 
 Depending on the framework, built-in components or optional extensions provide tools for:
 
@@ -61,5 +61,5 @@ A reverse proxy such as Nginx or Apache may optionally be placed in front of the
 
 ---
 
-[← Previous: Web Applications vs Web Services](28_web_apps_vs_services.md) | [Next: Web Server Performance →](30_web_server_performance.md)
+[← Previous: Web Applications vs Web Services](29_web_apps_vs_services.md) | [Next: Web Server Performance →](31_web_server_performance.md)
 

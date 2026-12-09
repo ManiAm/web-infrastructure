@@ -6,7 +6,7 @@ Two important types of software built on this infrastructure are **web applicati
 
 ## Web Applications
 
-A web application is a software application that users access and interact with through a web browser. Its front-end (the user interface) runs in the browser, while its back-end (server-side logic and databases) runs on one or more servers. Unlike traditional desktop applications, web applications typically do not require local installation and can be accessed across different operating systems using a compatible web browser.
+A web application is a software application that users access and interact with through a web browser. Its front-end (the user interface) runs in the browser, while its back-end (server-side logic and databases) runs on one or more servers. Unlike traditional desktop applications, web applications typically do not require local installation and can be accessed across different operating systems using a compatible web browser. For example, Microsoft Office as a desktop application requires a separate installer for Windows and macOS, does not support Linux natively, and must be individually updated on every machine. The same Office apps (Word, Excel, PowerPoint) are also available as web applications at office.com — accessible from any operating system through a browser, with no installation required.
 
 Examples include e-commerce sites (Amazon), social media platforms (Facebook), and productivity tools (Google Docs).
 
@@ -44,4 +44,4 @@ A web application serves **users** (through a visual interface), while a web ser
 
 ---
 
-[← Previous: Nginx Proxy Manager](27_nginx_proxy_manager.md) | [Next: Web Frameworks →](29_web_frameworks.md)
+[← Previous: Content Delivery Networks (CDNs)](28_cdn.md) | [Next: Web Frameworks →](30_web_frameworks.md)

@@ -206,4 +206,4 @@ Stop and remove the containers:
 
 ---
 
-[← Previous: Nginx Backend Connection Management](26_nginx_backend_connections.md) | [Next: Web Applications vs Web Services →](28_web_apps_vs_services.md)
+[← Previous: Nginx Backend Connection Management](26_nginx_backend_connections.md) | [Next: Content Delivery Networks (CDNs) →](28_cdn.md)
