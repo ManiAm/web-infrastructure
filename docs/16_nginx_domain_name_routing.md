@@ -15,16 +15,20 @@ This example sets up Nginx with three Flask backend containers. Each domain — 
 
 Create a directory for your project:
 
-    $ mkdir nginx-domain-routing
-    $ cd nginx-domain-routing
+```bash
+mkdir nginx-domain-routing
+cd nginx-domain-routing
+```
 
 Inside this directory, create the following files:
 
-    nginx-domain-routing/
-    ├── nginx.conf
-    ├── app.py
-    ├── Dockerfile
-    └── docker-compose.yml
+```text
+nginx-domain-routing/
+├── nginx.conf
+├── app.py
+├── Dockerfile
+└── docker-compose.yml
+```
 
 ### Docker Compose
 
@@ -172,7 +176,9 @@ How it works:
 
 Build and start the containers:
 
-    $ docker compose up --build -d
+```bash
+docker compose up --build -d
+```
 
 ### Testing
 
@@ -182,14 +188,29 @@ There are two ways to test domain-based routing. Both work because Nginx only ca
 
 The quickest way to test. Send requests to `localhost` but set the `Host` header manually with `-H`:
 
-    $ curl -H "Host: server1.local" http://localhost:8080/
-    Served by server1
+```bash
+curl -H "Host: server1.local" http://localhost:8080/
+```
 
-    $ curl -H "Host: server2.local" http://localhost:8080/
-    Served by server2
+```text
+Served by server1
+```
 
-    $ curl -H "Host: server3.local" http://localhost:8080/
-    Served by server3
+```bash
+curl -H "Host: server2.local" http://localhost:8080/
+```
+
+```text
+Served by server2
+```
+
+```bash
+curl -H "Host: server3.local" http://localhost:8080/
+```
+
+```text
+Served by server3
+```
 
 This works because curl connects to `localhost:8080` (which reaches Nginx) and sends the specified `Host` header in the request. Nginx reads that header and routes to the matching `server` block. No DNS resolution is needed.
 
@@ -197,20 +218,37 @@ This works because curl connects to `localhost:8080` (which reaches Nginx) and s
 
 If you want to use the actual domain names in the URL (as a browser would), you need your system to resolve `server1.local`, `server2.local`, and `server3.local` to `127.0.0.1`. Add these lines to `/etc/hosts`:
 
-    127.0.0.1 server1.local
-    127.0.0.1 server2.local
-    127.0.0.1 server3.local
+```text
+127.0.0.1 server1.local
+127.0.0.1 server2.local
+127.0.0.1 server3.local
+```
 
 Now you can use the domain names directly:
 
-    $ curl http://server1.local:8080/
-    Served by server1
+```bash
+curl http://server1.local:8080/
+```
 
-    $ curl http://server2.local:8080/
-    Served by server2
+```text
+Served by server1
+```
 
-    $ curl http://server3.local:8080/
-    Served by server3
+```bash
+curl http://server2.local:8080/
+```
+
+```text
+Served by server2
+```
+
+```bash
+curl http://server3.local:8080/
+```
+
+```text
+Served by server3
+```
 
 This is closer to what happens in the real world — DNS resolves the domain to the server's IP, the browser connects to that IP, and sends the domain name in the `Host` header. Nginx then routes based on that header.
 
@@ -218,8 +256,13 @@ This is closer to what happens in the real world — DNS resolves the domain to 
 
 A request with no matching `Host` header hits the `default_server` block:
 
-    $ curl http://localhost:8080/
-    Unknown Host
+```bash
+curl http://localhost:8080/
+```
+
+```text
+Unknown Host
+```
 
 All requests hit the same Nginx instance on the same port. The `Host` header is the only difference.
 
@@ -227,7 +270,9 @@ All requests hit the same Nginx instance on the same port. The `Host` header is 
 
 Stop and remove the containers:
 
-    $ docker compose down
+```bash
+docker compose down
+```
 
 ---
 

@@ -34,7 +34,9 @@ The default worker type. Each worker process handles **one request at a time**. 
 
 To handle multiple requests at the same time, you run multiple worker processes. For example, three workers means up to three requests can be processed simultaneously:
 
-    $ gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+```bash
+gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+```
 
 > **Note:** The sync worker does not support HTTP keep-alive — it closes the connection after each response. Placing a buffering reverse proxy (such as Nginx) in front of Gunicorn is recommended to protect sync workers from slow clients.
 
@@ -44,7 +46,9 @@ Each worker process spawns multiple **threads**, allowing it to handle several r
 
 The following starts three worker processes with two threads each — giving a total of 3 × 2 = 6 concurrent request handlers.
 
-    $ gunicorn --workers 3 --threads 2 --worker-class gthread --bind 127.0.0.1:8000 app:app
+```bash
+gunicorn --workers 3 --threads 2 --worker-class gthread --bind 127.0.0.1:8000 app:app
+```
 
 Unlike sync workers, threaded workers support HTTP keep-alive. Idle keep-alive connections do not occupy a thread, so the number of open connections can exceed the number of threads.
 
@@ -58,11 +62,15 @@ This model is well suited for I/O-bound workloads, long polling, and application
 
 The gevent worker requires the `gevent` library to be installed separately:
 
-    $ pip install "gunicorn[gevent]"
+```bash
+pip install "gunicorn[gevent]"
+```
 
-    $ gunicorn --workers 3 --worker-class gevent \
-        --worker-connections 1000 \
-        --bind 127.0.0.1:8000 app:app
+```bash
+gunicorn --workers 3 --worker-class gevent \
+    --worker-connections 1000 \
+    --bind 127.0.0.1:8000 app:app
+```
 
 This configuration allows up to 1,000 simultaneous client connections per worker, or 3,000 across the three workers, subject to system and application resource limits.
 
@@ -72,8 +80,10 @@ The native ASGI worker uses an `asyncio`-based event loop to run asynchronous Py
 
 It is designed for asynchronous web frameworks such as FastAPI, Starlette, and Quart, and supports HTTP keep-alive, WebSocket connections, and ASGI lifespan events. Each worker process runs an event loop that can manage multiple concurrent connections.
 
-    $ gunicorn --workers 3 --worker-class asgi \
-        --bind 127.0.0.1:8000 app:app
+```bash
+gunicorn --workers 3 --worker-class asgi \
+    --bind 127.0.0.1:8000 app:app
+```
 
 In this example, `app:app` must refer to an ASGI application rather than a conventional WSGI application.
 
@@ -115,13 +125,17 @@ The following example runs a simple Flask application served by Gunicorn inside 
 
 Create a directory for your project:
 
-    $ mkdir flask-gunicorn
-    $ cd flask-gunicorn
+```bash
+mkdir flask-gunicorn
+cd flask-gunicorn
+```
 
 Inside this directory, create the application file:
 
-    flask-gunicorn/
-    └── app.py
+```text
+flask-gunicorn/
+└── app.py
+```
 
 ### Application File
 
@@ -143,12 +157,14 @@ Flask's `app` object is a WSGI callable — Gunicorn invokes it for each incomin
 
 Start a Python container with the project directory mounted in:
 
-    $ docker run -dit \
-        --name gunicorn \
-        -p 127.0.0.1:8080:8000 \
-        -v "$(pwd)":/app:ro \
-        -w /app \
-        python:3.12-slim
+```bash
+docker run -dit \
+    --name gunicorn \
+    -p 127.0.0.1:8080:8000 \
+    -v "$(pwd)":/app:ro \
+    -w /app \
+    python:3.12-slim
+```
 
 - `-dit` runs the container in the background with an interactive terminal.
 - `-p 127.0.0.1:8080:8000` maps port 8000 inside the container to port 8080 on the host.
@@ -157,15 +173,21 @@ Start a Python container with the project directory mounted in:
 
 Open a shell inside the running container:
 
-    $ docker exec -it gunicorn bash
+```bash
+docker exec -it gunicorn bash
+```
 
 Install Flask and Gunicorn:
 
-    # pip install flask gunicorn
+```bash
+pip install flask gunicorn
+```
 
 Start Gunicorn with two worker processes:
 
-    # gunicorn --workers 2 --bind 0.0.0.0:8000 app:app
+```bash
+gunicorn --workers 2 --bind 0.0.0.0:8000 app:app
+```
 
 - `app:app` tells Gunicorn to import the `app` object from the `app` module (`app.py`).
 - `--workers 2` launches two worker processes. Each worker independently handles requests.
@@ -173,17 +195,23 @@ Start Gunicorn with two worker processes:
 
 Open another terminal and visit:
 
-    $ curl http://localhost:8080/hello
+```bash
+curl http://localhost:8080/hello
+```
 
 You should see:
 
-    <h1>Hello from Flask via Gunicorn!</h1>
+```html
+<h1>Hello from Flask via Gunicorn!</h1>
+```
 
 ### Cleanup
 
 Stop and remove the container:
 
-    $ docker stop gunicorn && docker rm gunicorn
+```bash
+docker stop gunicorn && docker rm gunicorn
+```
 
 ---
 

@@ -24,26 +24,30 @@ Examples of static content files:
 
 On the host machine, create a directory to store website static files:
 
-    $ cd ~
-    $ mkdir nginx-static-doc
-    $ cd nginx-static-doc/
+```bash
+cd ~
+mkdir nginx-static-doc
+cd nginx-static-doc/
+```
 
 Inside this directory, create the following structure. Note that the publicly accessible files are kept in a separate `www/` directory, while `nginx.conf` stays outside the document root so it is never exposed to clients:
 
-    nginx-static-doc/
-    │── nginx.conf                 # Nginx configuration (private)
-    │── www/                       # Public document root
-    │   │── index.html             # Main HTML file
-    │   │── static/                # Folder for styles
-    │   │   └── css/
-    │   │       └── styles.css
-    │   │── assets/                # Folder for assets
-    │       │── images/
-    │       │   └── car.jpg
-    │       │── fonts/
-    │       │   └── font.ttf
-    │       │── data/
-    │           └── inventory.xml
+```text
+nginx-static-doc/
+│── nginx.conf                 # Nginx configuration (private)
+│── www/                       # Public document root
+│   │── index.html             # Main HTML file
+│   │── static/                # Folder for styles
+│   │   └── css/
+│   │       └── styles.css
+│   │── assets/                # Folder for assets
+│       │── images/
+│       │   └── car.jpg
+│       │── fonts/
+│       │   └── font.ttf
+│       │── data/
+│           └── inventory.xml
+```
 
 The `nginx.conf` configures Nginx to serve files from the document root:
 
@@ -124,11 +128,13 @@ height: auto;
 
 Start the `my-nginx` container, mounting only the `www/` directory as the document root and the config file as read-only bind mounts:
 
-    $ docker run --name my-nginx \
-        -v "$(pwd)/www:/usr/share/nginx/html:ro" \
-        -v "$(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
-        -d -p 8080:80 \
-        nginx:1.30.8
+```bash
+docker run --name my-nginx \
+    -v "$(pwd)/www:/usr/share/nginx/html:ro" \
+    -v "$(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+    -d -p 8080:80 \
+    nginx:1.30.8
+```
 
 The `:ro` flag makes both bind mounts read-only inside the container, preventing any process from modifying your files.
 

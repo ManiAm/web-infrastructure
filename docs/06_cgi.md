@@ -31,7 +31,9 @@ A web server can be configured to recognize certain URL patterns and execute a p
 
 For example, when a web server receives a request for:
 
-    http://www.example.com/cgi-bin/prog.pl
+```text
+http://www.example.com/cgi-bin/prog.pl
+```
 
 Instead of returning the file `prog.pl`, the server handles the request through the following sequence:
 
@@ -52,7 +54,9 @@ CGI programs receive input through two mechanisms:
 
     Parameters can be appended to the URL after a `?` character. For example:
 
-        http://www.example.com/cgi-bin/prog.pl?id=23
+    ```text
+    http://www.example.com/cgi-bin/prog.pl?id=23
+    ```
 
     The web server makes the query string available through the `QUERY_STRING` environment variable. Query strings are commonly used with `GET` requests but can also accompany other HTTP methods.
 

@@ -66,16 +66,20 @@ This example sets up Nginx with three Flask backends to demonstrate session pers
 
 Create a directory for your project:
 
-    $ mkdir nginx-session-persistence
-    $ cd nginx-session-persistence
+```bash
+mkdir nginx-session-persistence
+cd nginx-session-persistence
+```
 
 Inside this directory, create the following files:
 
-    nginx-session-persistence/
-    ├── nginx.conf
-    ├── app.py
-    ├── Dockerfile
-    └── docker-compose.yml
+```text
+nginx-session-persistence/
+├── nginx.conf
+├── app.py
+├── Dockerfile
+└── docker-compose.yml
+```
 
 ### Docker Compose
 
@@ -197,31 +201,39 @@ The `ip_hash` directive ensures that all requests from the same client IP are ro
 
 Build and start the containers:
 
-    $ docker compose up --build -d
+```bash
+docker compose up --build -d
+```
 
 ### Observing Session Persistence
 
 **With `ip_hash`** — all requests from the same client reach the same backend:
 
-    $ for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```bash
+for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
+```text
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+```
 
 Every request comes from the same client IP (`127.0.0.1`), so Nginx consistently routes them to the same backend.
 
 **Without `ip_hash`** — for comparison, if you remove the `ip_hash` directive from `nginx.conf`, rebuild, and test again, you would see round-robin distribution:
 
-    Served by server1
-    Served by server2
-    Served by server3
-    Served by server1
-    Served by server2
-    Served by server3
+```text
+Served by server1
+Served by server2
+Served by server3
+Served by server1
+Served by server2
+Served by server3
+```
 
 ### Cookie-Based Persistence
 
@@ -238,17 +250,37 @@ upstream backend {
 
 Now different session cookies map to different backends, but the same cookie always maps to the same backend:
 
-    $ curl -s -b "session=user-alice" http://localhost:8080
-    Served by server1
+```bash
+curl -s -b "session=user-alice" http://localhost:8080
+```
 
-    $ curl -s -b "session=user-alice" http://localhost:8080
-    Served by server1
+```text
+Served by server1
+```
 
-    $ curl -s -b "session=user-charlie" http://localhost:8080
-    Served by server3
+```bash
+curl -s -b "session=user-alice" http://localhost:8080
+```
 
-    $ curl -s -b "session=user-charlie" http://localhost:8080
-    Served by server3
+```text
+Served by server1
+```
+
+```bash
+curl -s -b "session=user-charlie" http://localhost:8080
+```
+
+```text
+Served by server3
+```
+
+```bash
+curl -s -b "session=user-charlie" http://localhost:8080
+```
+
+```text
+Served by server3
+```
 
 Alice's requests consistently go to `server1`, and Charlie's requests consistently go to `server3`. This provides per-session persistence regardless of client IP, which works correctly when multiple users share the same IP address.
 
@@ -260,7 +292,9 @@ Alice's requests consistently go to `server1`, and Charlie's requests consistent
 
 Stop and remove the containers:
 
-    $ docker compose down
+```bash
+docker compose down
+```
 
 ---
 

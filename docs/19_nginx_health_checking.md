@@ -139,16 +139,20 @@ This hands-on example sets up Nginx with two primary Flask backends and one back
 
 Create a directory for your project:
 
-    $ mkdir nginx-health-check
-    $ cd nginx-health-check
+```bash
+mkdir nginx-health-check
+cd nginx-health-check
+```
 
 Inside this directory, create the following files:
 
-    nginx-health-check/
-    ├── nginx.conf
-    ├── app.py
-    ├── Dockerfile
-    └── docker-compose.yml
+```text
+nginx-health-check/
+├── nginx.conf
+├── app.py
+├── Dockerfile
+└── docker-compose.yml
+```
 
 ### Docker Compose
 
@@ -280,68 +284,92 @@ http {
 
 Build and start the containers:
 
-    $ docker compose up --build -d
+```bash
+docker compose up --build -d
+```
 
 ### Observing Health Check Behavior
 
 **Normal operation** — all servers healthy:
 
-    $ for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```bash
+for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server1
-    Served by server2
-    Served by server1
-    Served by server2
-    Served by server1
-    Served by server2
+```text
+Served by server1
+Served by server2
+Served by server1
+Served by server2
+Served by server1
+Served by server2
+```
 
 Nginx distributes requests between the two primary servers using round-robin. The backup server (`server3`) is idle.
 
 **Simulate a failure** — stop `server2`:
 
-    $ docker stop server2
+```bash
+docker stop server2
+```
 
-    $ for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```bash
+for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
-    Served by server1
+```text
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+Served by server1
+```
 
 After `server2` becomes unreachable and Nginx counts the required 2 failures (`max_fails=2`), all traffic goes to `server1`. Note that the first 1–2 requests to `server2` will fail, but Nginx retries them on `server1` (via `proxy_next_upstream`), so the client may not see any errors.
 
 **Both primary servers down** — backup takes over:
 
-    $ docker stop server1
+```bash
+docker stop server1
+```
 
-    $ for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```bash
+for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server3
-    Served by server3
-    Served by server3
-    Served by server3
-    Served by server3
-    Served by server3
+```text
+Served by server3
+Served by server3
+Served by server3
+Served by server3
+Served by server3
+Served by server3
+```
 
 With both primary servers down, Nginx activates the backup server.
 
 **Recovery** — restart the primary servers:
 
-    $ docker start server1 server2
+```bash
+docker start server1 server2
+```
 
 Wait for `fail_timeout` (10 seconds) to elapse, then test again:
 
-    $ sleep 12
-    $ for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```bash
+sleep 12
+for i in {1..6}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server1
-    Served by server2
-    Served by server1
-    Served by server2
-    Served by server1
-    Served by server2
+```text
+Served by server1
+Served by server2
+Served by server1
+Served by server2
+Served by server1
+Served by server2
+```
 
 After `fail_timeout` (10 seconds) expires, Nginx routes the next real client request to each recovered server as a test. Once they respond successfully, they are added back to the rotation and the backup server returns to standby.
 
@@ -349,7 +377,9 @@ After `fail_timeout` (10 seconds) expires, Nginx routes the next real client req
 
 Stop and remove the containers:
 
-    $ docker compose down
+```bash
+docker compose down
+```
 
 
 ## Active Health Checks (NGINX Plus)

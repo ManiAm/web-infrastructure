@@ -16,13 +16,15 @@ SCGI takes a simpler approach. The request consists of a **netstring-encoded hea
 
 The header block contains CGI-style key-value pairs separated by NUL bytes (`\0`). Here is an example request with four headers and a POST body (from the [SCGI specification](https://github.com/nascheme/scgi/blob/main/doc/protocol.txt)):
 
-    "70:"
-        "CONTENT_LENGTH" <00> "27" <00>
-        "SCGI" <00> "1" <00>
-        "REQUEST_METHOD" <00> "POST" <00>
-        "REQUEST_URI" <00> "/deepthought" <00>
-    ","
-    "What is the answer to life?"
+```text
+"70:"
+    "CONTENT_LENGTH" <00> "27" <00>
+    "SCGI" <00> "1" <00>
+    "REQUEST_METHOD" <00> "POST" <00>
+    "REQUEST_URI" <00> "/deepthought" <00>
+","
+"What is the answer to life?"
+```
 
 In this example, `<00>` represents a NUL byte (the separator between keys and values). The `70` before the colon is the byte length of the entire header block (everything between `":"` and `","`). The rules for the header block are:
 
@@ -37,10 +39,12 @@ FastCGI wraps the response in `FCGI_STDOUT` and `FCGI_STDERR` records, terminate
 
 SCGI has **no record framing on the response side**. The SCGI specification does not formally define the response format, but implementations typically return a CGI-style response — a `Status` header, other headers, a blank line, and the body — written directly to the connection. In the example below, `<0d 0a>` represents a carriage return and line feed (the standard HTTP line ending):
 
-    "Status: 200 OK" <0d 0a>
-    "Content-Type: text/plain" <0d 0a>
-    "" <0d 0a>
-    "42"
+```text
+"Status: 200 OK" <0d 0a>
+"Content-Type: text/plain" <0d 0a>
+"" <0d 0a>
+"42"
+```
 
 The backend closes the connection to signal that the response is complete.
 
@@ -76,13 +80,17 @@ Both Nginx and Apache support SCGI, but most deployments choose FastCGI or an HT
 
 Create a directory for your project:
 
-    $ mkdir nginx-scgi
-    $ cd nginx-scgi
+```bash
+mkdir nginx-scgi
+cd nginx-scgi
+```
 
 Inside this directory, create the Nginx configuration file:
 
-    nginx-scgi/
-    └── nginx.conf
+```text
+nginx-scgi/
+└── nginx.conf
+```
 
 ### Nginx Configuration
 
@@ -112,33 +120,45 @@ Key directives:
 
 Start an Nginx container:
 
-    $ docker run -d \
-        --name nginx \
-        -p 127.0.0.1:8080:80 \
-        -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro \
-        nginx:1.30.8
+```bash
+docker run -d \
+    --name nginx \
+    -p 127.0.0.1:8080:80 \
+    -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro \
+    nginx:1.30.8
+```
 
 In this example, Fossil runs inside the same Nginx container for simplicity. Open an interactive shell:
 
-    $ docker exec -it nginx bash
+```bash
+docker exec -it nginx bash
+```
 
 Install Fossil inside the container:
 
-    $ apt-get update && apt-get install -y fossil
+```bash
+apt-get update && apt-get install -y fossil
+```
 
 Create a new Fossil repository:
 
-    $ fossil init --admin-user admin /var/www/html/myrepo.fossil
+```bash
+fossil init --admin-user admin /var/www/html/myrepo.fossil
+```
 
 Start the Fossil server in SCGI mode:
 
-    $ fossil server /var/www/html/myrepo.fossil --scgi --localhost --port 9000
+```bash
+fossil server /var/www/html/myrepo.fossil --scgi --localhost --port 9000
+```
 
 The `--scgi` flag switches Fossil from its default standalone HTTP server mode into SCGI mode, where it listens for SCGI connections on port 9000. Nginx forwards any request under `/code/` to this port. This command runs in the foreground — keep the terminal open while testing.
 
 Open a second terminal and visit:
 
-    http://localhost:8080/code/
+```text
+http://localhost:8080/code/
+```
 
 You should see the Fossil web interface for the repository.
 
@@ -146,7 +166,9 @@ You should see the Fossil web interface for the repository.
 
 Press `Ctrl+C` in the Fossil terminal to stop the server, then exit the container shell. In the host terminal, stop and remove the container:
 
-    $ docker stop nginx && docker rm nginx
+```bash
+docker stop nginx && docker rm nginx
+```
 
 ---
 

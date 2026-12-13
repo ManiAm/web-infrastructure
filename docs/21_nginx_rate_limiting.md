@@ -117,14 +117,18 @@ This example sets up Nginx with rate limiting so you can observe request rejecti
 
 Create a directory for your project:
 
-    $ mkdir nginx-rate-limit
-    $ cd nginx-rate-limit
+```bash
+mkdir nginx-rate-limit
+cd nginx-rate-limit
+```
 
 Inside this directory, create the following files:
 
-    nginx-rate-limit/
-    ├── nginx.conf
-    └── index.html
+```text
+nginx-rate-limit/
+├── nginx.conf
+└── index.html
+```
 
 ### HTML File
 
@@ -166,19 +170,26 @@ server {
 
 Start the Nginx container:
 
-    $ docker run --name nginx-rate-limit \
-        -v $(pwd)/index.html:/usr/share/nginx/html/index.html:ro \
-        -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro \
-        -d -p 8080:80 \
-        nginx:1.30.8
+```bash
+docker run --name nginx-rate-limit \
+    -v $(pwd)/index.html:/usr/share/nginx/html/index.html:ro \
+    -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro \
+    -d -p 8080:80 \
+    nginx:1.30.8
+```
 
 Verify Nginx is running:
 
-    $ curl -s http://localhost:8080
-    <html>
-    ...
-    <h1>Welcome to my website.</h1>
-    ...
+```bash
+curl -s http://localhost:8080
+```
+
+```html
+<html>
+...
+<h1>Welcome to my website.</h1>
+...
+```
 
 ### Observing Rate Limiting
 

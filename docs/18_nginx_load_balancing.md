@@ -66,13 +66,13 @@ upstream backend {
 
 **How it works:** For IPv4, Nginx hashes the first three octets of the client's IP address and maps the result to a backend using modulo:
 
-```
+```text
 server_index = hash(first_three_octets) % number_of_servers
 ```
 
 For example, with client IP `192.168.1.25` and 3 servers, the hash of `192.168.1` might produce:
 
-```
+```text
 server_index = hash_value % 3 = 2  →  request goes to server3 (index 2)
 ```
 
@@ -300,16 +300,20 @@ This hands-on example sets up a load-balanced environment using Nginx and three 
 
 Create a directory for your project:
 
-    $ mkdir nginx-load-balance
-    $ cd nginx-load-balance
+```bash
+mkdir nginx-load-balance
+cd nginx-load-balance
+```
 
 Inside this directory, create the following files:
 
-    nginx-load-balance/
-    ├── nginx.conf
-    ├── app.py
-    ├── Dockerfile
-    └── docker-compose.yml
+```text
+nginx-load-balance/
+├── nginx.conf
+├── app.py
+├── Dockerfile
+└── docker-compose.yml
+```
 
 ### Docker Compose
 
@@ -437,24 +441,30 @@ The `upstream` block defines three backend servers. Because no algorithm directi
 
 Build and start the containers:
 
-    $ docker compose up --build -d
+```bash
+docker compose up --build -d
+```
 
 ### Observing Load Balancing
 
 Send multiple requests in a loop:
 
-    $ for i in {1..10}; do curl -s http://localhost:8080; echo; done
+```bash
+for i in {1..10}; do curl -s http://localhost:8080; echo; done
+```
 
-    Served by server1
-    Served by server2
-    Served by server3
-    Served by server1
-    Served by server2
-    Served by server3
-    Served by server1
-    Served by server2
-    Served by server3
-    Served by server1
+```text
+Served by server1
+Served by server2
+Served by server3
+Served by server1
+Served by server2
+Served by server3
+Served by server1
+Served by server2
+Served by server3
+Served by server1
+```
 
 Nginx distributes requests across the three backends in round-robin order — each server receives roughly the same number of requests.
 
@@ -462,7 +472,9 @@ Nginx distributes requests across the three backends in round-robin order — ea
 
 Stop and remove the containers:
 
-    $ docker compose down
+```bash
+docker compose down
+```
 
 ---
 

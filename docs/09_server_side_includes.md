@@ -47,15 +47,19 @@ This example demonstrates SSI's most common use case — including a shared foot
 
 Create a directory for your project:
 
-    $ mkdir ssi-nginx
-    $ cd ssi-nginx
+```bash
+mkdir ssi-nginx
+cd ssi-nginx
+```
 
 Inside this directory, create the following files:
 
-    ssi-nginx/
-    ├── nginx.conf
-    ├── index.html
-    └── footer.html
+```text
+ssi-nginx/
+├── nginx.conf
+├── index.html
+└── footer.html
+```
 
 ### Nginx Configuration
 
@@ -108,17 +112,21 @@ Nginx replaces the `include` directive with the contents of `/footer.html` befor
 
 Start an Nginx container:
 
-    $ docker run -d \
-        --name ssi-nginx \
-        -p 127.0.0.1:8080:80 \
-        -v "$(pwd)/index.html:/usr/share/nginx/html/index.html:ro" \
-        -v "$(pwd)/footer.html:/usr/share/nginx/html/footer.html:ro" \
-        -v "$(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
-        nginx:1.30.8
+```bash
+docker run -d \
+    --name ssi-nginx \
+    -p 127.0.0.1:8080:80 \
+    -v "$(pwd)/index.html:/usr/share/nginx/html/index.html:ro" \
+    -v "$(pwd)/footer.html:/usr/share/nginx/html/footer.html:ro" \
+    -v "$(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+    nginx:1.30.8
+```
 
 Open a browser and visit:
 
-    http://localhost:8080/
+```text
+http://localhost:8080/
+```
 
 You should see the page with the footer dynamically included. The client receives a single assembled HTML page — the SSI directive is not visible in the page source.
 
@@ -126,7 +134,9 @@ You should see the page with the footer dynamically included. The client receive
 
 Stop and remove the container:
 
-    $ docker stop ssi-nginx && docker rm ssi-nginx
+```bash
+docker stop ssi-nginx && docker rm ssi-nginx
+```
 
 ---
 

@@ -44,27 +44,33 @@ The diagram below shows the overall flow. We write the project files on the host
 
 Create a directory for your project:
 
-    $ mkdir servlet-example
-    $ cd servlet-example
+```bash
+mkdir servlet-example
+cd servlet-example
+```
 
 Inside this directory, create the following structure:
 
-    servlet-example/
-    ├── pom.xml
-    └── src/
-        └── main/
-            ├── java/
-            │   └── com/
-            │       └── example/
-            │           └── HelloServlet.java
-            └── webapp/
-                └── WEB-INF/
-                    └── web.xml
+```text
+servlet-example/
+├── pom.xml
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/
+        │       └── example/
+        │           └── HelloServlet.java
+        └── webapp/
+            └── WEB-INF/
+                └── web.xml
+```
 
 Create the directories:
 
-    $ mkdir -p src/main/java/com/example
-    $ mkdir -p src/main/webapp/WEB-INF
+```bash
+mkdir -p src/main/java/com/example
+mkdir -p src/main/webapp/WEB-INF
+```
 
 ### Application Files
 
@@ -170,11 +176,13 @@ Key elements:
 
 Use a Maven Docker container to compile the project and package it as a WAR file:
 
-    $ docker run --rm \
-        -v "$(pwd)":/app \
-        -w /app \
-        maven:3.9-eclipse-temurin-11 \
-        mvn package
+```bash
+docker run --rm \
+    -v "$(pwd)":/app \
+    -w /app \
+    maven:3.9-eclipse-temurin-11 \
+    mvn package
+```
 
 This downloads dependencies, compiles the servlet, and produces `target/hello-app.war`.
 
@@ -182,31 +190,41 @@ This downloads dependencies, compiles the servlet, and produces `target/hello-ap
 
 Start a Tomcat container with the WAR file mounted into its deployment directory:
 
-    $ docker run -d \
-        --name tomcat \
-        -p 127.0.0.1:8080:8080 \
-        -v "$(pwd)/target/hello-app.war:/usr/local/tomcat/webapps/hello-app.war:ro" \
-        tomcat:10.1
+```bash
+docker run -d \
+    --name tomcat \
+    -p 127.0.0.1:8080:8080 \
+    -v "$(pwd)/target/hello-app.war:/usr/local/tomcat/webapps/hello-app.war:ro" \
+    tomcat:10.1
+```
 
 Tomcat automatically detects and deploys the WAR file. Open a browser and visit:
 
-    http://localhost:8080/hello-app/hello
+```text
+http://localhost:8080/hello-app/hello
+```
 
 The URL has two parts: `/hello-app` is the application context path (derived from the WAR filename) and `/hello` is the servlet's URL pattern defined in `web.xml`.
 
 You should see:
 
-    Hello from Java Servlet!
+```text
+Hello from Java Servlet!
+```
 
 ### Cleanup
 
 Stop and remove the container:
 
-    $ docker stop tomcat && docker rm tomcat
+```bash
+docker stop tomcat && docker rm tomcat
+```
 
 To also remove the downloaded Maven and Tomcat images:
 
-    $ docker rmi maven:3.9-eclipse-temurin-11 tomcat:10.1
+```bash
+docker rmi maven:3.9-eclipse-temurin-11 tomcat:10.1
+```
 
 ---
 

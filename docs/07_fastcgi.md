@@ -93,17 +93,21 @@ When Nginx is paired with PHP-FPM, a PHP request is handled through the followin
 
 Create a directory for your project:
 
-    $ mkdir nginx-php-fpm
-    $ cd nginx-php-fpm
+```bash
+mkdir nginx-php-fpm
+cd nginx-php-fpm
+```
 
 Inside this directory, create the following structure. Configuration files are kept outside the `public/` document root so they are never exposed to clients:
 
-    nginx-php-fpm/
-    ├── nginx.conf              # Nginx configuration (private)
-    ├── docker-compose.yml      # Docker Compose file (private)
-    └── public/                 # Document root
-        ├── index.php
-        └── index.html
+```text
+nginx-php-fpm/
+├── nginx.conf              # Nginx configuration (private)
+├── docker-compose.yml      # Docker Compose file (private)
+└── public/                 # Document root
+    ├── index.php
+    └── index.html
+```
 
 ### Docker Compose
 
@@ -218,14 +222,20 @@ Key directives in the PHP location block:
 
 Start the containers:
 
-    $ docker compose up -d
+```bash
+docker compose up -d
+```
 
 Verify that PHP-FPM is running:
 
-    $ docker logs php-fpm
+```bash
+docker logs php-fpm
+```
 
-    [26-Feb-2025 02:44:03] NOTICE: fpm is running, pid 1
-    [26-Feb-2025 02:44:03] NOTICE: ready to handle connections
+```text
+[26-Feb-2025 02:44:03] NOTICE: fpm is running, pid 1
+[26-Feb-2025 02:44:03] NOTICE: ready to handle connections
+```
 
 Open a browser and visit:
 
@@ -237,11 +247,15 @@ Open a browser and visit:
 
 Stop the containers:
 
-    $ docker compose down
+```bash
+docker compose down
+```
 
 To also remove the downloaded images:
 
-    $ docker compose down --rmi all
+```bash
+docker compose down --rmi all
+```
 
 ## Passing URL Parameters
 
@@ -262,11 +276,15 @@ echo "Hello, $name! You are $age years old.";
 
 Open the following URL:
 
-    http://localhost:8080/index.php?name=John&age=30
+```text
+http://localhost:8080/index.php?name=John&age=30
+```
 
 Expected output:
 
-    Hello, John! You are 30 years old.
+```text
+Hello, John! You are 30 years old.
+```
 
 
 ## PHP-FPM in Context
