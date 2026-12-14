@@ -262,11 +262,10 @@ Stop and remove the container:
 
 IP-based rate limiting works well as a **first line of defense** — it sits at the front door and blocks abusive traffic before it ever reaches your application. However, it has no concept of *who* is making the request. It cannot distinguish between a free user and a paying customer, or between a valid API key and an expired one.
 
-For that, production systems add a **second layer** of rate limiting closer to the application — typically in an API gateway (a specialized proxy like Kong, AWS API Gateway, or Envoy that manages API traffic) or in the application code itself.
+For that, production systems add a **second layer** of rate limiting closer to the application. This second layer can live in:
 
-> **Note:** API gateways and application-level rate limiting are beyond the scope of this guide. The overview below is included so you understand where Nginx's IP-based limiting fits in the bigger picture.
-
-<img src="../pics/rate-limit-beyond.png" alt="Two layers of rate limiting: Nginx at the front door and an API gateway behind it" width="800">
+- **The application itself** — using a rate-limiting library within the web framework (e.g. [Flask-Limiter](https://github.com/ManiAm/web-applications/blob/master/docs/23_flask_limiter.md) or [FastAPI rate limiting](https://github.com/ManiAm/web-services/blob/master/docs/25_rate_limiting_fastapi.md)).
+- **An API gateway** — a specialized proxy (such as Kong) that manages API traffic, commonly used in [microservice architectures](https://github.com/ManiAm/microservices).
 
 At this layer, rate limits can be tied to:
 
@@ -283,6 +282,8 @@ In practice, most production APIs use **both layers** together:
 |---------------------------|------------------|---------------------|---|
 | Reverse proxy (Nginx)     | Front door       | IP address          | Block abuse before it reaches the app |
 | API gateway / application | Behind the proxy | API key, user, plan | Enforce business rules and per-customer quotas |
+
+> **Note:** Application-level and API gateway rate limiting are beyond the scope of this guide. The overview below is included so you understand where Nginx's IP-based limiting fits in the bigger picture.
 
 ---
 
